@@ -1,0 +1,150 @@
+
+:root{
+  --brand:#e25e26;        /* primary = orange */
+  --accent:#e25e26;       /* accent orange */
+  --bg:#f8fafc;           /* light background */
+  --text:#0f0f12;         /* near-black text */
+  --muted:#667085;        /* neutral grey */
+  --border:#e5e7eb;       /* light borders */
+  --card:#ffffff;         /* surfaces */
+  --ring: rgba(226,94,38,.35);
+  --shadow: 0 6px 20px rgba(16, 24, 40, .06), 0 2px 6px rgba(16, 24, 40, .06);
+}
+*{box-sizing:border-box}
+html,body{padding:0;margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Inter,Roboto,Helvetica,Arial,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji';color:var(--text);background:var(--bg)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+.container{max-width:1100px;margin:0 auto;padding:24px 18px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:36px;width:auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.06))}
+.brand h1{font-size:22px;margin:0;font-weight:800;letter-spacing:.2px}
+.kicker{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* tabs & buttons */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--card);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:44px;font-weight:600;transition:all .15s ease;color:var(--text)}
+button:hover{transform:translateY(-1px);box-shadow:none}
+button:active{transform:translateY(0)}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+button.primary{background:var(--brand);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(226,94,38,.28), 0 2px 6px rgba(226,94,38,.18)}
+button.secondary{background:#fff7ed;border-color:#fed7aa;color:#8a3b12}
+button.ghost{background:transparent;border-color:transparent;color:var(--text)}
+button.pill{border-radius:999px;padding:8px 14px}
+
+/* force theme for buttons in dark */
+html.dark button{color:var(--text); background:var(--card); border-color:var(--border)}
+html.dark button.primary{background:var(--brand); color:#fff; border-color:transparent}
+html.dark button.secondary{background:#0f0f0f;border-color:#27272a;color:#e5e7eb}
+
+/* general text styles */
+.small{font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);padding:6px 10px;border-radius:999px;background:var(--card);box-shadow:none}
+
+/* grids */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.col{flex:1 1 240px;min-width:260px}
+
+/* form controls */
+input,select,textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--card);min-height:44px;transition:border-color .15s ease, box-shadow .15s ease;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:transparent;box-shadow:0 0 0 3px var(--ring)}
+textarea{min-height:140px;white-space:pre-wrap}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;letter-spacing:.2px}
+input::placeholder, textarea::placeholder{color:var(--muted)}
+
+/* cards & tables */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:none;color:var(--text)}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--text)}
+.table{width:100%;border-collapse:separate;border-spacing:0}
+.table th,.table td{border-top:1px solid var(--border);padding:10px;text-align:left;font-size:14px;vertical-align:top}
+.table thead th{color:var(--text);font-weight:700;background:linear-gradient(var(--card), var(--card));position:sticky;top:0;z-index:1}
+
+/* misc */
+.flex{display:flex;gap:8px;align-items:center}
+.right{justify-content:right}
+.info{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;color:#8a3b12;font-size:12px;margin:8px 0}
+.warn{background:#fff3f3;border:1px solid #fecaca;border-radius:12px;padding:10px;color:#b91c1c;font-size:12px;margin:8px 0}
+.hr{height:1px;background:linear-gradient(90deg, transparent, var(--border), transparent);margin:14px 0}
+.kbd{background:#f3f4f6;border:1px solid var(--border);border-bottom-width:2px;border-radius:8px;padding:2px 6px;font-size:12px}
+footer{color:#64748b;font-size:12px;margin-top:26px}
+
+/* preview */
+.preview{border:1px dashed var(--border);padding:12px;border-radius:14px;background:var(--card);color:var(--text)}
+.preview pre{color:var(--text);background:transparent}
+
+/* Sticky action bar: default hidden */
+.actionbar{display:none}
+
+/* Back-to-top floating button */
+.toTop{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:1100;display:none;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:10px 12px;box-shadow:none}
+.toTop.show{display:block}
+
+/* DARK MODE ----------------------------------------------------------------*/
+html.dark, html.dark body{ background:#0b0b0c; }
+html.dark{
+  --bg:#0a0a0a;
+  --text:#eaeaea;
+  --border:#262626;
+  --muted:#9ca3af;
+  --card:#121212;
+  --ring: rgba(226,94,38,.45);
+}
+html.dark .table thead th{background:linear-gradient(#141414, #0f0f0f)}
+
+/* Dropdown readability */
+select{ color: var(--text); background-color: var(--card); }
+select option{ color: var(--text); background: var(--card); padding: 6px; }
+html.dark select{ color: var(--text); background-color: var(--card); }
+html.dark select option{ color: var(--text); background: var(--card); }
+
+/* Force good contrast for placeholders/options with empty values */
+select:invalid{ color: var(--muted); }
+option[value=""]{ color: var(--muted); }
+
+/* Headings plain (no gradients) */
+h1,h2,h3,h4,h5,h6{color:var(--text);margin:0 0 8px}
+h1.pageTitle, h2.pageTitle{
+  color: var(--text) !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+/* Theme consistency for kicker and brand */
+.kicker { color: var(--text) !important; }
+html.dark .kicker { color: var(--text) !important; }
+.brand, .brand h1, .brand .kicker { color: var(--text); }
+
+/* Mobile adjustments */
+@media (max-width:820px){
+  .grid-2,.grid-3,.grid-4,.grid-6{display:block}
+  .row{display:block}
+  .header{flex-direction:column;align-items:flex-start;gap:10px}
+  .tabs{width:100%;gap:6px;flex-wrap:nowrap;overflow:auto;padding-bottom:4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .card{padding:14px}
+  .preview{padding:10px}
+  .brand img{height:28px}
+  .brand h1{font-size:20px}
+
+  /* Fixed sticky action bar */
+  .actionbar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;gap:8px;
+    background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(18px);
+    border-top:1px solid var(--border);
+    padding:8px; padding-bottom:calc(8px + env(safe-area-inset-bottom));
+  }
+  html.dark .actionbar{ background:rgba(15,15,15,.95); border-top-color:var(--border); }
+
+  /* Prevent content from being hidden behind the sticky bar */
+  .container{ padding-bottom: calc(24px + 84px + env(safe-area-inset-bottom)); }
+
+  /* Hide inline Clear/Send row on mobile to avoid duplicates */
+  .hide-on-mobile{ display:none !important; }
+}
